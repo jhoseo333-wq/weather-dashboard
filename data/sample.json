@@ -1,0 +1,30 @@
+{
+  "_note": "가상 예시 데이터입니다. 실제 기상청 값이 아닙니다. 디자인 시안(Reference)과 같은 값입니다.",
+  "region": "충북 청주시",
+  "samples": {
+    "sunny": {
+      "label": "맑은 날 예시",
+      "wind": 2,
+      "hours": [
+        { "time": "06시", "temp": 8, "pop": 10 },
+        { "time": "09시", "temp": 11, "pop": 10 },
+        { "time": "12시", "temp": 15, "pop": 20 },
+        { "time": "15시", "temp": 16, "pop": 20 },
+        { "time": "18시", "temp": 13, "pop": 10 },
+        { "time": "21시", "temp": 10, "pop": 0 }
+      ]
+    },
+    "rainy": {
+      "label": "비 오는 날 예시",
+      "wind": 4,
+      "hours": [
+        { "time": "06시", "temp": -3, "pop": 30 },
+        { "time": "09시", "temp": -1, "pop": 60 },
+        { "time": "12시", "temp": 3, "pop": 80 },
+        { "time": "15시", "temp": 4, "pop": 70 },
+        { "time": "18시", "temp": 1, "pop": 40 },
+        { "time": "21시", "temp": -1, "pop": 20 }
+      ]
+    }
+  }
+}

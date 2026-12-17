@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4F5F9">
+<title>청주 오늘 날씨 요약</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="sun">
+<main class="page">
+
+<header class="top">
+  <div>
+    <p class="muted region" id="region">충북 청주시</p>
+    <h1 id="today">오늘</h1>
+  </div>
+  <span class="badge">가상 예시 데이터</span>
+</header>
+
+<section class="block" aria-label="우산">
+  <div class="label">
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 18 0z"/><path d="M12 12v6.5a2.5 2.5 0 0 1-5 0"/><path d="M12 3V2"/></svg>
+    <span>우산</span>
+  </div>
+  <p class="headline" id="umbrellaText">–</p>
+  <div class="bigrow">
+    <span class="muted">오늘 최고 강수확률</span>
+    <span class="huge" id="maxPop">–<small>%</small></span>
+  </div>
+  <p class="rule">기준: 강수확률 70% 이상이면 챙기기</p>
+</section>
+
+<section class="block" aria-label="옷차림">
+  <div class="label">
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3l3 2 3-2 5 3-2 5-2-1v11H8V10l-2 1-2-5z"/></svg>
+    <span>옷차림</span>
+  </div>
+  <p class="headline" id="clothes">–</p>
+  <div class="stats">
+    <div><span class="muted small">최저</span><span class="big min" id="minT">–</span></div>
+    <div><span class="muted small">최고</span><span class="big max" id="maxT">–</span></div>
+    <div><span class="muted small">바람</span><span class="big" id="wind">–</span></div>
+  </div>
+  <p class="rule" id="clothesRule">기준: 최저기온</p>
+</section>
+
+<section class="block" aria-label="시간대별 날씨">
+  <h2>시간대별</h2>
+  <table class="t">
+    <thead>
+      <tr>
+        <th scope="col" style="width: 26%">시간</th>
+        <th scope="col" style="width: 28%" class="r">기온</th>
+        <th scope="col" style="width: 46%" class="r">강수확률</th>
+      </tr>
+    </thead>
+    <tbody id="hours"></tbody>
+  </table>
+  <p class="rule">막대: 강수확률 · 주황 줄은 70% 이상</p>
+</section>
+
+<footer class="foot">
+  <button type="button" id="toggle" class="toggle">비 오는 날 예시 보기</button>
+  <p class="muted small">출처: 기상청 (연결 전 · 화면 모양 확인용 가상 값)</p>
+</footer>
+
+</main>
+<script src="app.js"></script>
+</body>
+</html>

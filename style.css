@@ -1,0 +1,81 @@
+/* 색은 디자인 시안 Reference.dc.html의 맑은 날(sun)·비 오는 날(rain) 값과 같다 */
+.sun {
+  --bg: #F4F5F9; --fg: #1F2A44; --muted: #5B6478; --line: #DCE0E8; --row-label: #5B6478;
+  --badge-bg: #FDE7DF; --badge-fg: #9A3412; --min: #1D4ED8; --max: #C2410C;
+  --accent: #C2410C; --hi-bg: #FDE7DF; --pop-fg: #1F2A44; --track: #E6E9F0; --bar-soft: #6B7590;
+  --table-bg: #FFFFFF; --head-bg: #1F2A44; --head-fg: #FFFFFF; --cell-line: #E6E9F0;
+}
+.rain {
+  --bg: #1F2A44; --fg: #FFFFFF; --muted: #A9B3C6; --line: #3A4766; --row-label: #C9D1E0;
+  --badge-bg: #3A2A2A; --badge-fg: #FFB199; --min: #9CC3FF; --max: #FFB199;
+  --accent: #FF8A65; --hi-bg: #4A3036; --pop-fg: #FFFFFF; --track: #3A4766; --bar-soft: #8E9AB4;
+  --table-bg: #26334F; --head-bg: #33415F; --head-fg: #C9D1E0; --cell-line: #3A4766;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: 'Noto Sans KR', system-ui, -apple-system, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+.page {
+  max-width: 480px; min-height: 100vh; margin: 0 auto;
+  padding: 22px 22px calc(18px + env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; gap: 14px;
+}
+p { margin: 0; }
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+
+.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.region { font-size: 14px; font-weight: 500; }
+h1 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+.badge {
+  flex-shrink: 0; margin-top: 4px; padding: 5px 10px; border-radius: 999px;
+  background: var(--badge-bg); color: var(--badge-fg); font-size: 12px; font-weight: 700;
+}
+
+.block { display: flex; flex-direction: column; gap: 8px; padding-top: 16px; border-top: 1px solid var(--line); }
+.label { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; font-weight: 500; }
+.headline { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; }
+.headline.alert, .huge.alert { color: var(--accent); }
+.bigrow { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+.bigrow .muted { font-size: 14px; padding-bottom: 12px; }
+.huge { font-size: 64px; font-weight: 900; line-height: 1; letter-spacing: -0.03em; }
+.huge small { font-size: 28px; font-weight: 700; }
+.rule { font-size: 12px; color: var(--muted); }
+
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.stats > div { display: flex; flex-direction: column; gap: 2px; }
+.big { font-size: 40px; font-weight: 900; line-height: 1.1; letter-spacing: -0.03em; }
+.big small { font-size: 14px; font-weight: 500; letter-spacing: 0; }
+.big.min { color: var(--min); }
+.big.max { color: var(--max); }
+
+h2 { margin: 0; font-size: 15px; font-weight: 700; }
+.t {
+  width: 100%; font-size: 15px; background: var(--table-bg);
+  border-collapse: separate; border-spacing: 0; overflow: clip; border-radius: 12px;
+}
+.sun .t { box-shadow: 0 0 0 1px #DCE0E8; }
+.t th, .t td { padding: 0 12px; height: 32px; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--cell-line); }
+.t thead th { background: var(--head-bg); color: var(--head-fg); font-size: 12px; font-weight: 700; }
+.t tbody th { font-weight: 500; color: var(--row-label); }
+.t tbody td { font-weight: 700; }
+.t tbody tr:last-child th, .t tbody tr:last-child td { border-bottom: none; }
+.t .r { text-align: right; }
+.t tr.hi th, .t tr.hi td { background: var(--hi-bg); }
+.pop { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+.track { width: 72px; height: 8px; border-radius: 4px; background: var(--track); overflow: hidden; }
+.bar { height: 8px; border-radius: 4px; background: var(--bar-soft); }
+.hi .bar { background: var(--accent); }
+.pop span { min-width: 40px; font-weight: 500; color: var(--pop-fg); }
+.hi .pop span { font-weight: 800; color: var(--accent); }
+
+.foot { margin-top: auto; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.toggle {
+  min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line);
+  background: transparent; color: var(--fg); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+}
+.foot .small { font-size: 11px; }
